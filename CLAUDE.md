@@ -57,6 +57,7 @@ Do not "fix" these without reading the linked rationale.
 | **`ml/build_index.py` never runs in CI** | Installing PyTorch on every deploy would add minutes and be the most fragile step. The index is committed instead. |
 | **`public/robots.txt` allows every AI crawler** | Job-seeking site; being found is the point. Do not harden it. |
 | **Filtering uses `domain`, not `tags`** | 26 tags across 9 projects, 20 used once. A chip matching one item is a label, not a filter. |
+| **Tags are never displayed** | Search-only metadata. As chips they looked clickable next to the domain filter but did nothing, and repeated the bold terms in the bullets. See [docs/03](docs/03-features-and-ui.md#tags-are-not-shown). |
 | **Resume PDF is gitignored** | Carries a phone number; `public/` is world-readable and indexed. |
 | **Text below `<!-- search-only -->` is indexed but never shown** | Lets a card stay short without its detail dropping out of search. Split in `content.ts` *and* `build_index.py`; **both must stay in sync.** See [Search-only detail](#search-only-detail). |
 | **`search()` is async and guards stale responses** | Seam for the embedding layer, which genuinely is async. |
@@ -104,8 +105,8 @@ npm run build:index
 …and commit `src/data/search-index.json`. Forgetting means the live site shows text that
 search cannot find — a silent failure with no error anywhere.
 
-`summary` does double duty: card text **and** the first thing embedded. Search quality is
-summary quality.
+`summary` is **not shown on cards** (it restated the bullets). It is the search-result snippet
+and the first thing embedded, so search quality is summary quality.
 
 ---
 

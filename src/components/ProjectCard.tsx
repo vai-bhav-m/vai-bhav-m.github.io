@@ -19,22 +19,6 @@ export default function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">{project.summary}</p>
-
-      {project.tags.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-md bg-neutral-100 px-2 py-1 text-xs font-medium
-                         text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
-
       {project.body && (
         <div className="mt-5 border-t border-neutral-100 pt-5 text-sm dark:border-neutral-800">
           <Prose>{project.body}</Prose>

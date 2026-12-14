@@ -35,7 +35,7 @@ export type Project = {
   /**
    * Single broad bucket, used for the filter chips. Deliberately separate from
    * `tags`: a filter needs a handful of mutually-exclusive options, while tags
-   * are free-form signal for a reader scanning for a specific technology.
+   * are free-form search terms. Tags are never displayed; see docs/03-features-and-ui.md.
    */
   domain: string
   tags: string[]
@@ -276,7 +276,7 @@ export function getDomains(): { name: string; count: number }[] {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 }
 
-/** Every tag in use, deduped. Display and search only — not the filter. */
+/** Every tag in use, deduped. Search metadata only: never displayed, not the filter. */
 export function getTags(): string[] {
   const seen = new Set<string>()
   for (const p of getProjects()) for (const t of p.tags) seen.add(t)

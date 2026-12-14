@@ -152,14 +152,33 @@ ask for less motion.
 ## Projects: domain filtering, not tag filtering
 
 **Built differently from the original plan.** Filtering runs on a single-value
-`domain` field, while `tags` stay on the card as display + search signal only.
+`domain` field, while `tags` are search signal only. They are not displayed (see
+[Tags are not shown](#tags-are-not-shown)).
 
 The reason is measured: 9 projects carried **26 distinct tags, 20 of which appeared
 exactly once**. A chip matching one project is a label, not a filter. Four domains
 (Robotics, Computer Vision, Medical Imaging, ML Systems) give mutually-exclusive
 buckets that each match more than one thing, while `slam`, `mujoco`, `tensorrt` and
-the rest survive where they are actually useful — as signal for a reader scanning for
-their stack, and as keyword-search terms.
+the rest survive where they are actually useful: as keyword-search terms (boost 2) and
+in each item's summary embedding.
+
+### Tags are not shown
+
+Cards used to render tags as a row of chips. They were removed in Dec 2026 for UX
+reasons:
+
+- **False affordance.** Small rounded pills sat just below the domain filter chips,
+  which look the same and *are* clickable. Tag chips did nothing on click.
+- **Duplication.** Bullets already bold the key technology (**MuJoCo**, **TensorRT**),
+  so the chips repeated what a skimmer reads first anyway.
+- **Register.** Lowercase slugs (`sim2real`, `pose-estimation`) read as config, not as
+  copy, next to polished bullets.
+- **Density.** One more row on every card, between the title and the bullets.
+- **Precedent.** Experience entries always had tags and never displayed them.
+
+Making them clickable (one click runs a search) was rejected: most tags appear on one
+item, so most clicks would dead-end on a single result. Tags stay in frontmatter, and
+search is unaffected.
 
 `domain` is **required**; a missing one fails the build naming the file, rather than
 letting the project vanish from every filter.
@@ -189,9 +208,9 @@ Each project is a Markdown file with frontmatter:
 ---
 title: Semantic Search Portfolio
 slug: semantic-search
-summary: One sentence a recruiter reads in three seconds.
+summary: One sentence; shown only as the search-result snippet.
 domain: Robotics          # required — drives the filter chips
-tags: [python, ml, react] # display + search only
+tags: [python, ml, react] # search only, never displayed
 period: 2026
 order: 1
 archived: false           # optional; hides behind "Show N earlier"
@@ -203,8 +222,10 @@ links:                    # optional; buttons under the card, icon picked from t
 ---
 ```
 
-The `summary` field does double duty: it is the card text **and** the first thing
-embedded for semantic search. Search quality is summary quality.
+The `summary` field is **not shown on cards**, for projects or experience: it restated the
+bullets below it (removed from project cards in Dec 2026, after Experience). It is the
+snippet under each search result and the first thing embedded for semantic search, so
+search quality is summary quality.
 
 Cards render in a 2-column grid from `md` up, 1 column below. The page shell is
 `max-w-5xl` to give the grid room; Experience stays capped at `max-w-3xl` because
