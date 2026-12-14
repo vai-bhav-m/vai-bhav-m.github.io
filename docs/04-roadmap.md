@@ -34,7 +34,7 @@ at a time.
 - **Open points from the Nov 2026 site review** (third-person read as a hiring manager):
   - **Project order, partly addressed.** Synthesizer (bin-picking synthetic data,
     `order: 0`) now leads. NAFNet (image deblurring) is still second, ahead of the hopper
-    / UR5 work. `featured: true` is parsed in `content.ts` but nothing uses it.
+    / UR5 work. `featured: true` now gives a card sky corner brackets instead of amber.
   - **Little evidence beyond text.** 3 of 10 projects have links: Synthesizer (project
     page and code), the hopper report, and the mosquito slides. Synthesizer's code link
     points at `tree/release/v0.1` because that repo's `main` is still an empty initial
