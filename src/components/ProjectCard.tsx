@@ -4,10 +4,10 @@ import Prose from './Prose'
 
 /**
  * A project card framed like a detection: two opposite corner brackets instead of
- * a full rounded border. Featured projects get cyan brackets, the rest amber.
- * `caseNo` is unused in this design but kept so Projects.tsx is shared.
+ * a full rounded border. Featured projects (`featured: true`) get sky brackets,
+ * the rest amber.
  */
-export default function ProjectCard({ project }: { project: Project; caseNo: number }) {
+export default function ProjectCard({ project }: { project: Project }) {
   const bracket = project.featured
     ? 'border-sky-700 dark:border-sky-300'
     : 'border-amber-700 dark:border-amber-400'

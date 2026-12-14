@@ -9,11 +9,6 @@ import ShowMore from './ShowMore'
 export default function Projects() {
   const projects = useMemo(() => getProjects(), [])
   const domains = useMemo(() => getDomains(), [])
-  // Case numbers follow the full ordered list, so they survive filtering.
-  const caseNo = useMemo(
-    () => new Map(projects.map((p, i) => [p.slug, i + 1])),
-    [projects],
-  )
 
   const [active, setActive] = useState<Set<string>>(() => new Set())
   const filtering = active.size > 0
@@ -61,7 +56,7 @@ export default function Projects() {
           so the grid doesn't look ragged. */}
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} caseNo={caseNo.get(project.slug) ?? 0} />
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
 
