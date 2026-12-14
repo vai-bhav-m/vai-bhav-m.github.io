@@ -218,6 +218,11 @@ letting the project vanish from every filter.
 `getDomains()` derives the list and counts from the files, so a new domain appears the
 moment a project declares one.
 
+Domain chips are **multi-select**: each toggles on its own and the grid shows the union
+(a project has one domain, so OR is the only useful combination). "all" clears the
+selection, and deselecting the last domain falls back to "all", because an empty
+selection means everything. Each chip carries `aria-pressed`.
+
 ### Archived items
 
 Any content file can set `archived: true`. It drops out of the default view behind a
@@ -228,7 +233,7 @@ one does not exist in the DOM and a search result would scroll nowhere, silently
 `useRevealOnNavigate` watches the hash, expands the section first, then scrolls on the
 next frame.
 
-Picking a domain searches **everything**, archived included — someone who clicked a
+Picking domains searches **everything**, archived included — someone who clicked a
 filter has stated their interest, and hiding matches behind a second toggle would read
 as a broken filter.
 

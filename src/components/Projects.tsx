@@ -15,24 +15,25 @@ export default function Projects() {
     [projects],
   )
 
-  const [active, setActive] = useState<string | null>(null)
+  const [active, setActive] = useState<Set<string>>(() => new Set())
+  const filtering = active.size > 0
   const [showArchived, setShowArchived] = useState(false)
 
   const current = useMemo(() => projects.filter((p) => !p.archived), [projects])
   const archived = useMemo(() => projects.filter((p) => p.archived), [projects])
 
-  // Picking a domain is an explicit request, so it searches everything —
+  // Picking domains is an explicit request, so it searches everything —
   // archived included. Hiding matches behind a second toggle after someone asked
   // for that area would just look like the filter was broken.
-  const visible = active
-    ? projects.filter((p) => p.domain === active)
+  const visible = filtering
+    ? projects.filter((p) => active.has(p.domain))
     : showArchived
       ? projects
       : current
 
   const hiddenIds = useMemo(
-    () => (active || showArchived ? [] : archived.map((p) => p.slug)),
-    [active, showArchived, archived],
+    () => (filtering || showArchived ? [] : archived.map((p) => p.slug)),
+    [filtering, showArchived, archived],
   )
   useRevealOnNavigate(hiddenIds, () => setShowArchived(true))
 
@@ -51,8 +52,8 @@ export default function Projects() {
       />
 
       <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400" aria-live="polite">
-        {active
-          ? `${visible.length} of ${projects.length} projects in ${active}`
+        {filtering
+          ? `${visible.length} of ${projects.length} projects in ${[...active].join(', ')}`
           : `Showing ${visible.length} of ${projects.length} projects`}
       </p>
 
@@ -64,7 +65,7 @@ export default function Projects() {
         ))}
       </div>
 
-      {!active && archived.length > 0 && (
+      {!filtering && archived.length > 0 && (
         <ShowMore
           count={archived.length}
           expanded={showArchived}

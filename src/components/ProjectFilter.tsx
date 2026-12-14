@@ -5,10 +5,19 @@ export default function ProjectFilter({
   onChange,
 }: {
   domains: { name: string; count: number }[]
-  active: string | null
+  /** Selected domains. Empty means "all". */
+  active: ReadonlySet<string>
   total: number
-  onChange: (domain: string | null) => void
+  onChange: (next: Set<string>) => void
 }) {
+  // Domains toggle independently; "all" clears the selection. Deselecting the
+  // last domain falls back to "all" on its own, since an empty set means all.
+  const toggle = (name: string) => {
+    const next = new Set(active)
+    if (next.has(name)) next.delete(name)
+    else next.add(name)
+    onChange(next)
+  }
 
   return (
     <div
@@ -19,16 +28,16 @@ export default function ProjectFilter({
       <Chip
         label="all"
         count={total}
-        selected={active === null}
-        onClick={() => onChange(null)}
+        selected={active.size === 0}
+        onClick={() => onChange(new Set())}
       />
       {domains.map((d) => (
         <Chip
           key={d.name}
           label={d.name}
           count={d.count}
-          selected={active === d.name}
-          onClick={() => onChange(active === d.name ? null : d.name)}
+          selected={active.has(d.name)}
+          onClick={() => toggle(d.name)}
         />
       ))}
     </div>
