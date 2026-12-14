@@ -46,7 +46,10 @@ export type Project = {
   /** Kept out of the default view, but still indexed and searchable. */
   archived: boolean
   order: number
+  /** Shown on the card: the body above the search-only marker. */
   body: string
+  /** The whole body, marker removed: what search indexes. See SEARCH_ONLY. */
+  searchText: string
 }
 
 export type ProjectLink = { label: string; url: string }
@@ -63,6 +66,7 @@ export type ExperienceEntry = {
   /** Kept out of the default view, but still indexed and searchable. */
   archived: boolean
   body: string
+  searchText: string
 }
 
 export type EducationEntry = {
@@ -103,7 +107,17 @@ export type SearchItem = {
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/
 
-type Parsed = { data: Record<string, unknown>; body: string }
+/**
+ * A line of exactly this text splits a body in two: everything above it is shown
+ * on the page, everything below it is searchable but never displayed. It lets a
+ * card stay short without its detail dropping out of search. The marker is an
+ * HTML comment so a stray one renders as nothing.
+ *
+ * Must match SEARCH_ONLY in ml/build_index.py.
+ */
+export const SEARCH_ONLY = '<!-- search-only -->'
+
+type Parsed = { data: Record<string, unknown>; body: string; searchText: string }
 
 function parse(raw: string, path: string): Parsed {
   const match = raw.match(FRONTMATTER)
@@ -127,7 +141,17 @@ function parse(raw: string, path: string): Parsed {
     throw new Error(`${path}: frontmatter did not parse to an object.`)
   }
 
-  return { data: data as Record<string, unknown>, body: raw.slice(match[0].length).trim() }
+  const full = raw.slice(match[0].length).trim()
+  // \r? because files checked out on Windows can have CRLF line endings.
+  const parts = full.split(/^[ \t]*<!-- search-only -->[ \t]*\r?$/m)
+  if (parts.length > 2) {
+    throw new Error(`${path}: "${SEARCH_ONLY}" appears more than once; use it once.`)
+  }
+  return {
+    data: data as Record<string, unknown>,
+    body: parts[0].trim(),
+    searchText: parts.map((p) => p.trim()).join('\n\n'),
+  }
 }
 
 /** Filename without extension, used as the anchor id. */
@@ -218,7 +242,7 @@ const projectFiles = import.meta.glob('../../content/projects/*.md', {
 export function getProjects(): Project[] {
   return Object.entries(projectFiles)
     .map(([path, raw]) => {
-      const { data, body } = parse(raw, path)
+      const { data, body, searchText } = parse(raw, path)
       return {
         slug: optStr(data, 'slug') ?? slugOf(path),
         title: str(data, 'title', path),
@@ -231,6 +255,7 @@ export function getProjects(): Project[] {
         archived: data.archived === true,
         order: typeof data.order === 'number' ? data.order : Number.MAX_SAFE_INTEGER,
         body,
+        searchText,
       }
     })
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
@@ -269,7 +294,7 @@ const experienceFiles = import.meta.glob('../../content/experience/*.md', {
 export function getExperience(): ExperienceEntry[] {
   return Object.entries(experienceFiles)
     .map(([path, raw]) => {
-      const { data, body } = parse(raw, path)
+      const { data, body, searchText } = parse(raw, path)
       return {
         slug: optStr(data, 'slug') ?? slugOf(path),
         role: str(data, 'role', path),
@@ -282,6 +307,7 @@ export function getExperience(): ExperienceEntry[] {
         tags: strList(data, 'tags'),
         archived: data.archived === true,
         body,
+        searchText,
       }
     })
     .sort((a, b) => b.start.localeCompare(a.start)) // most recent first
@@ -335,7 +361,7 @@ export function getSearchItems(): SearchItem[] {
       title: p.title,
       summary: p.summary,
       tags: p.tags,
-      text: p.body,
+      text: p.searchText,
       url: `#${p.slug}`,
     })),
     ...getExperience().map((e) => ({
@@ -344,7 +370,7 @@ export function getSearchItems(): SearchItem[] {
       title: `${e.role} · ${e.org}`,
       summary: e.summary,
       tags: e.tags,
-      text: e.body,
+      text: e.searchText,
       url: `#${e.slug}`,
     })),
   ]

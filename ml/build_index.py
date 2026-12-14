@@ -44,6 +44,10 @@ OUT = ROOT / "src" / "data" / "search-index.json"
 
 FRONTMATTER = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n?", re.DOTALL)
 
+# A line of exactly "<!-- search-only -->" in a body: above it is shown on the
+# page, below it is searchable only. Must match SEARCH_ONLY in src/lib/content.ts.
+SEARCH_ONLY = re.compile(r"^[ \t]*<!-- search-only -->[ \t]*$", re.MULTILINE)
+
 
 def parse(path: Path) -> tuple[dict, str]:
     raw = path.read_text(encoding="utf-8")
@@ -55,7 +59,13 @@ def parse(path: Path) -> tuple[dict, str]:
     if not isinstance(data, dict):
         raise SystemExit(f"{path.relative_to(ROOT)}: frontmatter is not a mapping")
 
-    return data, raw[match.end() :].strip()
+    # Text below the search-only marker is indexed but not shown on the page, so
+    # the marker line is dropped and both halves are embedded.
+    body = raw[match.end() :].strip()
+    parts = SEARCH_ONLY.split(body)
+    if len(parts) > 2:
+        raise SystemExit(f"{path.relative_to(ROOT)}: search-only marker appears more than once")
+    return data, "\n\n".join(p.strip() for p in parts).strip()
 
 
 def strip_markdown(text: str) -> str:

@@ -58,6 +58,7 @@ Do not "fix" these without reading the linked rationale.
 | **`public/robots.txt` allows every AI crawler** | Job-seeking site; being found is the point. Do not harden it. |
 | **Filtering uses `domain`, not `tags`** | 26 tags across 9 projects, 20 used once. A chip matching one item is a label, not a filter. |
 | **Resume PDF is gitignored** | Carries a phone number; `public/` is world-readable and indexed. |
+| **Text below `<!-- search-only -->` is indexed but never shown** | Lets a card stay short without its detail dropping out of search. Split in `content.ts` *and* `build_index.py`; **both must stay in sync.** See [Search-only detail](#search-only-detail). |
 | **`search()` is async and guards stale responses** | Seam for the embedding layer, which genuinely is async. |
 
 ---
@@ -73,6 +74,19 @@ A frontmatter value containing `: ` must be quoted, or the YAML is invalid. Cont
 parsed in the visitor's browser, so a bad file used to pass the build and ship a **blank
 page**. `scripts/check-content.mjs` now runs the same loaders inside `npm run build` (and
 `npm run check`), failing with the file's name. Do not remove it from the build script.
+
+### Search-only detail
+
+A body may contain one line reading exactly `<!-- search-only -->`. Everything above it is
+shown on the card; everything below it is embedded and keyword-indexed but never
+rendered. Use it to keep a card at 3 bullets without losing searchable detail. Write the
+hidden part as one-claim bullets: the indexer embeds each bullet separately, and a
+bullet that bundles several claims averages them all away.
+
+A search hit on hidden text lands on a card that doesn't visibly say it, so keep hidden
+bullets elaborating on what the card shows, not introducing unrelated work. The split
+is implemented twice, in `src/lib/content.ts` (`SEARCH_ONLY`) and `ml/build_index.py`
+(`SEARCH_ONLY`). **Both must stay in sync.**
 
 **All content access goes through `src/lib/content.ts`.** It is the single seam where
 "where content comes from" is decided. Components must not import Markdown directly.
