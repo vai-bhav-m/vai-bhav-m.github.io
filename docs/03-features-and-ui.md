@@ -149,23 +149,82 @@ highlights. Special-case "scrolled to the bottom" and activate the final item.
 Respect `prefers-reduced-motion` by disabling `scroll-behavior: smooth` for people who
 ask for less motion.
 
+## Design: perception overlay
+
+Chosen in Dec 2026 from three directions mocked up side by side (perception overlay,
+engineering notebook, case files), with A and C then built in full and compared
+locally. Perception overlay won as the more professional read: the page borrows the
+visual language of a vision model's debug output, which is the work itself.
+
+| Element | Treatment |
+| --- | --- |
+| Type | Space Grotesk for headings and body, JetBrains Mono for kickers, labels, dates and meta. Self-hosted via `@fontsource`, imported in `src/main.tsx`; no font CDN. |
+| Palette | Tailwind's `neutral` retuned to a cool slate in `src/styles.css`, so every existing light/dark class pair recoloured at once and the 3-state theme toggle needed no change. `sky` (primary accent) and `amber` (secondary) are Tailwind defaults. |
+| Hero | Mono `kicker` (from `about.md`), name, tagline, then **highlight rows** (`Now`, `Trained as`, `Seeking`) as a `<dl>` with a sky rule, then the body prose. The portrait sits in a detection box: corner brackets, and an `engineer · 0.99` label. |
+| Section headings | `SectionHeading`: amber mono index (`01`..`04`), title, hairline rule, optional mono note. |
+| Experience | A trajectory: dashed vertical line with waypoint dots; the current role's dot is filled and glowing. |
+| Projects | Cards with detection-box corners (sky for featured, amber otherwise), a mono meta line (`domain · period`), an optional `stamp:` badge, the body, and outlined link buttons. |
+| Footer | Mono status line: `status: open to perception and autonomy roles`. |
+
+**Hero fields in `about.md`.** `kicker` is an optional string. `highlights` is an
+optional list of `{label, text}`; `text` accepts inline Markdown (bold, links).
+`content.ts` validates the list and fails the build naming the file. The rows replaced
+the intro and "looking for" paragraphs, so keep the body for background, not a repeat
+of the rows.
+
+**Stamps** sit in a wrapping row with the date line, not absolutely positioned. On a
+narrow card (phones, and the two-column tablet layout) an absolute stamp landed on the
+title; in the row it drops under the date instead. Stamps never wrap, so keep them
+under about 24 characters. Only use them for verdicts the content itself states (a
+placement, a headline metric).
+
+**Link preview and favicon** follow the same look. `ml/build_og_image.py` draws
+`public/og.png` with the site's own fonts, read straight from the `@fontsource` WOFF
+files in `node_modules` (so `npm install` first), and puts the portrait in the hero's
+detection box. The kicker and tagline come from `about.md`, so rerun `npm run build:og`
+after changing them. `public/favicon.svg` is the detection-box corners around a V.
+
 ## Projects: domain filtering, not tag filtering
 
 **Built differently from the original plan.** Filtering runs on a single-value
-`domain` field, while `tags` stay on the card as display + search signal only.
+`domain` field, while `tags` are search signal only. They are not displayed (see
+[Tags are not shown](#tags-are-not-shown)).
 
 The reason is measured: 9 projects carried **26 distinct tags, 20 of which appeared
 exactly once**. A chip matching one project is a label, not a filter. Four domains
 (Robotics, Computer Vision, Medical Imaging, ML Systems) give mutually-exclusive
 buckets that each match more than one thing, while `slam`, `mujoco`, `tensorrt` and
-the rest survive where they are actually useful — as signal for a reader scanning for
-their stack, and as keyword-search terms.
+the rest survive where they are actually useful: as keyword-search terms (boost 2) and
+in each item's summary embedding.
+
+### Tags are not shown
+
+Cards used to render tags as a row of chips. They were removed in Dec 2026 for UX
+reasons:
+
+- **False affordance.** Small rounded pills sat just below the domain filter chips,
+  which look the same and *are* clickable. Tag chips did nothing on click.
+- **Duplication.** Bullets already bold the key technology (**MuJoCo**, **TensorRT**),
+  so the chips repeated what a skimmer reads first anyway.
+- **Register.** Lowercase slugs (`sim2real`, `pose-estimation`) read as config, not as
+  copy, next to polished bullets.
+- **Density.** One more row on every card, between the title and the bullets.
+- **Precedent.** Experience entries always had tags and never displayed them.
+
+Making them clickable (one click runs a search) was rejected: most tags appear on one
+item, so most clicks would dead-end on a single result. Tags stay in frontmatter, and
+search is unaffected.
 
 `domain` is **required**; a missing one fails the build naming the file, rather than
 letting the project vanish from every filter.
 
 `getDomains()` derives the list and counts from the files, so a new domain appears the
 moment a project declares one.
+
+Domain chips are **multi-select**: each toggles on its own and the grid shows the union
+(a project has one domain, so OR is the only useful combination). "all" clears the
+selection, and deselecting the last domain falls back to "all", because an empty
+selection means everything. Each chip carries `aria-pressed`.
 
 ### Archived items
 
@@ -177,7 +236,7 @@ one does not exist in the DOM and a search result would scroll nowhere, silently
 `useRevealOnNavigate` watches the hash, expands the section first, then scrolls on the
 next frame.
 
-Picking a domain searches **everything**, archived included — someone who clicked a
+Picking domains searches **everything**, archived included — someone who clicked a
 filter has stated their interest, and hiding matches behind a second toggle would read
 as a broken filter.
 
@@ -189,9 +248,9 @@ Each project is a Markdown file with frontmatter:
 ---
 title: Semantic Search Portfolio
 slug: semantic-search
-summary: One sentence a recruiter reads in three seconds.
+summary: One sentence; shown only as the search-result snippet.
 domain: Robotics          # required — drives the filter chips
-tags: [python, ml, react] # display + search only
+tags: [python, ml, react] # search only, never displayed
 period: 2026
 order: 1
 archived: false           # optional; hides behind "Show N earlier"
@@ -203,8 +262,10 @@ links:                    # optional; buttons under the card, icon picked from t
 ---
 ```
 
-The `summary` field does double duty: it is the card text **and** the first thing
-embedded for semantic search. Search quality is summary quality.
+The `summary` field is **not shown on cards**, for projects or experience: it restated the
+bullets below it (removed from project cards in Dec 2026, after Experience). It is the
+snippet under each search result and the first thing embedded for semantic search, so
+search quality is summary quality.
 
 Cards render in a 2-column grid from `md` up, 1 column below. The page shell is
 `max-w-5xl` to give the grid room; Experience stays capped at `max-w-3xl` because
@@ -305,6 +366,21 @@ An audit was run against the built components with computed contrast ratios. Fix
   outlines.
 - Mobile menu moved inside the `<nav>` landmark, `aria-controls` on disclosure
   toggles, and a skip-to-content link.
+
+**Re-audited after the Dec 2026 redesign**, with ratios computed from the actual
+palette (the slate `neutral` hex values, and Tailwind's OKLCH `sky`/`amber` converted to
+sRGB) against `neutral-50` and `neutral-950`. Three fixes:
+
+- **Focus outlines** `sky-500` → `sky-600`: 2.55 → 3.78:1 in light mode (3:1 needed for
+  non-text contrast); 4.84:1 in dark.
+- **Search-field icon** `neutral-400` → `neutral-500` in light mode: 2.40 → 4.59:1.
+- **Selected filter chip's count** was the label colour at 60% opacity, 4.42:1 on the
+  tinted chip; now `neutral-700` / `neutral-300`.
+
+The tightest remaining pair is light-mode `neutral-500` text (dates, notes, footer) at
+**4.59:1** on `neutral-50`. It passes only on the page background: do not put it on
+`neutral-100` (4.28:1) or darken the page. Amber `700` (section indexes) is 4.73:1 in
+light mode; white on the `sky-700` button is 5.86:1.
 
 ### Still worth checking by hand
 

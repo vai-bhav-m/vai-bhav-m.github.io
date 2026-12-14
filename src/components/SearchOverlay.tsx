@@ -156,7 +156,7 @@ export default function SearchOverlay({
 
       <div
         className="relative w-full max-w-xl overflow-hidden rounded-xl border
-                   border-neutral-200 bg-white shadow-2xl dark:border-neutral-800
+                   border-neutral-200 bg-neutral-50 shadow-2xl dark:border-neutral-800
                    dark:bg-neutral-900"
       >
         <div className="flex items-center gap-3 border-b border-neutral-200 px-4 dark:border-neutral-800">
@@ -179,7 +179,7 @@ export default function SearchOverlay({
               results[selected] ? `search-result-${selected}` : undefined
             }
             className="h-14 flex-1 bg-transparent text-base outline-none focus-visible:outline-2
-                       focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                       focus-visible:outline-offset-2 focus-visible:outline-sky-600
                        placeholder:text-neutral-600 dark:placeholder:text-neutral-400
                        dark:text-neutral-100"
           />
@@ -272,7 +272,7 @@ function SearchIcon() {
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
-      className="shrink-0 text-neutral-400"
+      className="shrink-0 text-neutral-500 dark:text-neutral-400"
       aria-hidden
     >
       <circle cx="11" cy="11" r="7" />

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { getAbout } from '../lib/content'
 import { MailIcon, PinIcon, socialIcon } from './Icons'
+import SectionHeading from './SectionHeading'
 
 /* -------------------------------------------------------------------------- */
 /*  Google Form configuration — fill these in, then the form below goes live.  */
@@ -31,7 +32,7 @@ const COLUMN_HEADING = 'font-semibold text-neutral-900 dark:text-neutral-100'
 /** Same outlined button as the About section's links, with room for an icon. */
 const BUTTON = `inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4
   py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600
   dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800`
 
 export default function Contact() {
@@ -79,12 +80,10 @@ export default function Contact() {
       id="contact"
       className="border-t border-neutral-200 py-20 dark:border-neutral-800"
     >
-      <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-        Contact
-      </h2>
+      <SectionHeading index="04">Contact</SectionHeading>
 
       {/* A short note first, then the form, then direct links. */}
-      <div className="mt-4 max-w-2xl text-neutral-600 dark:text-neutral-400">
+      <div className="mt-6 max-w-2xl text-neutral-600 dark:text-neutral-400">
         <p>
           Hey, thanks for stopping by! From perception to learned control, I&rsquo;m always
           up for a chat about what&rsquo;s new in robotics. Happy to talk over coffee or a
@@ -120,7 +119,7 @@ export default function Contact() {
                   required
                   className="mt-1.5 w-full rounded-lg border border-neutral-200 bg-transparent
                              px-3 py-2 text-sm outline-none focus-visible:outline-2
-                             focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                             focus-visible:outline-offset-2 focus-visible:outline-sky-600
                              dark:border-neutral-800"
                 />
               </label>
@@ -213,7 +212,7 @@ function Field({
         required={required}
         className="mt-1.5 w-full rounded-lg border border-neutral-200 bg-transparent px-3
                    py-2 text-sm outline-none focus-visible:outline-2
-                   focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                   focus-visible:outline-offset-2 focus-visible:outline-sky-600
                    dark:border-neutral-800"
       />
     </label>

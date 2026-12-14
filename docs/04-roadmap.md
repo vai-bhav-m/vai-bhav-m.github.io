@@ -27,17 +27,20 @@ at a time.
 - **Resume PDF is withheld.** It carries a phone number and `public/` is world-readable
   and search-indexed, so it is gitignored at the repo root. The Download button hides
   itself while `resume:` is commented out in `about.md`.
-- **Phase 3 leftovers:** typography/design pass, and the accessibility items listed at
-  the end of [03-features-and-ui.md](03-features-and-ui.md).
+- **Phase 3 leftovers:** none beyond the hand checks listed at the end of
+  [03-features-and-ui.md](03-features-and-ui.md). The design pass ("perception overlay",
+  Dec 2026; see [03](03-features-and-ui.md#design-perception-overlay)) covers the OG
+  image and favicon, and its contrast was re-audited.
 - **Open points from the Nov 2026 site review** (third-person read as a hiring manager):
-  - **Project order tells the wrong story.** NAFNet (image deblurring) is the first card,
-    while the intro pitches perception and autonomy; the hopper / UR5 work should lead.
-    `featured: true` is parsed in `content.ts` but nothing uses it.
-  - **Little evidence beyond text.** Only 2 of 9 projects have links (hopper report,
-    mosquito slides); none link code or a video. A short clip of the hopper or the UR5e
-    arm would do more than any sentence.
-  - **Odd project count.** 7 visible cards leave one alone on the last row of the 2-col
-    grid; showing 6 or 8 squares it off.
+  - **Project order, partly addressed.** Synthesizer (bin-picking synthetic data,
+    `order: 0`) now leads. NAFNet (image deblurring) is still second, ahead of the hopper
+    / UR5 work. `featured: true` now gives a card sky corner brackets instead of amber.
+  - **Little evidence beyond text.** 3 of 10 projects have links: Synthesizer (project
+    page and code), the hopper report, and the mosquito slides. Synthesizer's code link
+    points at `tree/release/v0.1` because that repo's `main` is still an empty initial
+    commit; repoint it at the repo root once the release is merged. A short clip of the
+    hopper or the UR5e arm would do more than any sentence.
+  - ~~**Odd project count.**~~ Resolved: 8 visible cards fill the 2-column grid.
   - **Role labels.** ABB starts before the MS ends and Scout overlaps it; if any role was
     part-time, a co-op or an internship (MathWorks, May to Aug), label it as such.
   - **Illustrations** live on the `feat/visuals` branch (1 drawing so far, one project

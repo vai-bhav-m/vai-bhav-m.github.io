@@ -3,6 +3,7 @@ import { getExperience } from '../lib/content'
 import type { ExperienceEntry } from '../lib/content'
 import { useRevealOnNavigate } from '../lib/useRevealOnNavigate'
 import Prose from './Prose'
+import SectionHeading from './SectionHeading'
 import ShowMore from './ShowMore'
 
 const MONTHS = [
@@ -20,6 +21,12 @@ function formatDate(value: string): string {
 
 export default function Experience() {
   const entries = useMemo(() => getExperience(), [])
+  // Episodes count up from the first role, so the newest is the highest number.
+  // Derived from the full list, so numbers survive the archive toggle.
+  const episode = useMemo(
+    () => new Map(entries.map((e, i) => [e.slug, entries.length - i])),
+    [entries],
+  )
   const [showArchived, setShowArchived] = useState(false)
 
   const current = useMemo(() => entries.filter((e) => !e.archived), [entries])
@@ -38,15 +45,18 @@ export default function Experience() {
       id="experience"
       className="border-t border-neutral-200 py-20 dark:border-neutral-800"
     >
-      <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-        Experience
-      </h2>
+      <SectionHeading index="01" note="trajectory, newest first">Experience</SectionHeading>
 
       {/* Capped below the page width: the grid of project cards wants 5xl, but
           running prose past ~75 characters a line gets tiring to read. */}
-      <ol className="mt-8 max-w-3xl space-y-10">
-        {visible.map((entry) => (
-          <Entry key={entry.slug} entry={entry} />
+      <ol className="mt-10 ml-1.5 max-w-3xl border-l border-dashed border-neutral-300 dark:border-neutral-700">
+        {visible.map((entry, i) => (
+          <Entry
+            key={entry.slug}
+            entry={entry}
+            episode={episode.get(entry.slug) ?? 0}
+            latest={i === 0 && entry.end === 'Present'}
+          />
         ))}
       </ol>
 
@@ -62,25 +72,31 @@ export default function Experience() {
   )
 }
 
-function Entry({ entry }: { entry: ExperienceEntry }) {
+function Entry({
+  entry,
+  latest,
+}: {
+  entry: ExperienceEntry
+  episode: number
+  latest: boolean
+}) {
   return (
-    <li
-      id={entry.slug}
-      className="relative border-l border-neutral-200 pl-6 dark:border-neutral-800"
-    >
+    <li id={entry.slug} className="relative pb-10 pl-8 last:pb-2">
+      {/* Waypoint on the trajectory: filled and glowing for the current role. */}
       <span
-        className="absolute -left-[4.5px] top-2 size-2 rounded-full bg-neutral-300
-                   dark:bg-neutral-600"
         aria-hidden
+        className={`absolute top-1.5 -left-[7px] size-3 rounded-full ${
+          latest
+            ? 'bg-sky-700 shadow-[0_0_0_4px_rgba(3,105,161,0.18)] dark:bg-sky-300 dark:shadow-[0_0_0_4px_rgba(125,211,252,0.18)]'
+            : 'border-2 border-neutral-400 bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-950'
+        }`}
       />
 
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">
-          {entry.role}
-          <span className="font-normal text-neutral-500 dark:text-neutral-400"> · {entry.org}</span>
-        </h3>
-        <span className="text-sm whitespace-nowrap text-neutral-600 dark:text-neutral-400">
-          {formatDate(entry.start)} – {formatDate(entry.end)}
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">{entry.role}</h3>
+        <span className="text-neutral-600 dark:text-neutral-400">{entry.org}</span>
+        <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+          {formatDate(entry.start)} → {formatDate(entry.end)}
         </span>
       </div>
 

@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <text x="32" y="44" font-family="system-ui, sans-serif" font-size="34"
-        font-weight="600" fill="#e2e8f0" text-anchor="middle">V</text>
+  <!-- "Perception overlay": slate tile, sky detection-box corners around a V. -->
+  <rect width="64" height="64" rx="12" fill="#0b0d10"/>
+  <path d="M10 22V10h12M42 10h12v12M54 42v12H42M22 54H10V42" fill="none"
+        stroke="#7dd3fc" stroke-width="5" stroke-linecap="square"/>
+  <path d="M22 21l10 23 10-23" fill="none" stroke="#eef1f4" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

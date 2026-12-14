@@ -2,41 +2,47 @@ import type { Project } from '../lib/content'
 import { linkIcon } from './Icons'
 import Prose from './Prose'
 
+/**
+ * A project card framed like a detection: two opposite corner brackets instead of
+ * a full rounded border. Featured projects (`featured: true`) get sky brackets,
+ * the rest amber.
+ */
 export default function ProjectCard({ project }: { project: Project }) {
+  const bracket = project.featured
+    ? 'border-sky-700 dark:border-sky-300'
+    : 'border-amber-700 dark:border-amber-400'
+
   return (
     <article
       id={project.slug}
-      className="rounded-xl border border-neutral-200 p-6 transition
-                 hover:border-neutral-300 dark:border-neutral-800
-                 dark:hover:border-neutral-700"
+      className="relative border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900"
     >
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h3 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-          {project.title}
-        </h3>
-        {project.period && (
-          <span className="text-sm text-neutral-600 dark:text-neutral-400">{project.period}</span>
+      <span aria-hidden className={`absolute -top-px -left-px size-5 border-t-2 border-l-2 ${bracket}`} />
+      <span aria-hidden className={`absolute -right-px -bottom-px size-5 border-r-2 border-b-2 ${bracket}`} />
+
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <p
+          className={`font-mono text-xs lowercase ${
+            project.featured ? 'text-sky-700 dark:text-sky-300' : 'text-amber-700 dark:text-amber-400'
+          }`}
+        >
+          {project.domain}
+          {project.period && <> · {project.period}</>}
+          {project.featured && <> · featured</>}
+        </p>
+        {project.stamp && (
+          <p className="rounded border border-neutral-300 px-2 py-0.5 font-mono text-xs whitespace-nowrap text-neutral-700 dark:border-neutral-700 dark:text-neutral-200">
+            {project.stamp}
+          </p>
         )}
       </div>
 
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">{project.summary}</p>
-
-      {project.tags.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-md bg-neutral-100 px-2 py-1 text-xs font-medium
-                         text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
+      <h3 className="mt-3 text-xl leading-snug font-semibold text-neutral-900 dark:text-neutral-100">
+        {project.title}
+      </h3>
 
       {project.body && (
-        <div className="mt-5 border-t border-neutral-100 pt-5 text-sm dark:border-neutral-800">
+        <div className="mt-4 text-sm">
           <Prose>{project.body}</Prose>
         </div>
       )}
@@ -51,14 +57,13 @@ export default function ProjectCard({ project }: { project: Project }) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200
-                             px-3 py-1.5 text-sm font-medium text-neutral-700 transition
-                             hover:bg-neutral-100 focus-visible:outline-2
-                             focus-visible:outline-offset-2 focus-visible:outline-sky-500
-                             dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-neutral-200
+                             px-3 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100
+                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600
+                             dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800"
                 >
                   <Icon className="size-3.5 shrink-0" />
-                  {link.label}
+                  {link.label} <span aria-hidden>↗</span>
                 </a>
               </li>
             )

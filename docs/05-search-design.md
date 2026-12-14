@@ -59,6 +59,20 @@ section; the nav links straight to it.
 [`src/lib/content.ts`](../src/lib/content.ts) and `collect()` in
 [`ml/build_index.py`](../ml/build_index.py).
 
+### Search-only detail
+
+A body can hold more than its card shows. A line reading exactly `<!-- search-only -->`
+splits it: the card renders only what is above the line, and both layers index all of
+it (the embedder chunks it bullet by bullet as usual; the keyword layer gets it in
+`text`). It was added for the Synthesizer project, whose deep-dive detail (convex
+decomposition, KID measurements, the MCP safety model, the agent's providers) is worth
+finding but would have made the card six bullets or more.
+
+The marker is an HTML comment, so a copy react-markdown somehow received would render as
+nothing. A second marker in one file fails the build. **The split exists in two places and
+they must stay in sync:** `parse()` in [`src/lib/content.ts`](../src/lib/content.ts) and
+`parse()` in [`ml/build_index.py`](../ml/build_index.py).
+
 ### The truncation guard
 
 `all-MiniLM-L6-v2` discards input past 256 tokens (~190 words) **silently** — no error, no

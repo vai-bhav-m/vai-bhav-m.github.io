@@ -57,7 +57,10 @@ Do not "fix" these without reading the linked rationale.
 | **`ml/build_index.py` never runs in CI** | Installing PyTorch on every deploy would add minutes and be the most fragile step. The index is committed instead. |
 | **`public/robots.txt` allows every AI crawler** | Job-seeking site; being found is the point. Do not harden it. |
 | **Filtering uses `domain`, not `tags`** | 26 tags across 9 projects, 20 used once. A chip matching one item is a label, not a filter. |
+| **`neutral` is retuned** in `src/styles.css` | The "perception overlay" palette. Every `neutral-*` class is a cool slate, not Tailwind grey; `sky` and `amber` are defaults. Recolour by editing the scale, not the components. See [docs/03](docs/03-features-and-ui.md#design-perception-overlay). |
+| **Tags are never displayed** | Search-only metadata. As chips they looked clickable next to the domain filter but did nothing, and repeated the bold terms in the bullets. See [docs/03](docs/03-features-and-ui.md#tags-are-not-shown). |
 | **Resume PDF is gitignored** | Carries a phone number; `public/` is world-readable and indexed. |
+| **Text below `<!-- search-only -->` is indexed but never shown** | Lets a card stay short without its detail dropping out of search. Split in `content.ts` *and* `build_index.py`; **both must stay in sync.** See [Search-only detail](#search-only-detail). |
 | **`search()` is async and guards stale responses** | Seam for the embedding layer, which genuinely is async. |
 
 ---
@@ -73,6 +76,44 @@ A frontmatter value containing `: ` must be quoted, or the YAML is invalid. Cont
 parsed in the visitor's browser, so a bad file used to pass the build and ship a **blank
 page**. `scripts/check-content.mjs` now runs the same loaders inside `npm run build` (and
 `npm run check`), failing with the file's name. Do not remove it from the build script.
+
+### Writing style
+
+Every entry must read like it was written by the same person in one sitting. These rules
+describe the content as it stands (Dec 2026); match them when adding or editing anything.
+
+- **Voice.** About is first person and conversational. Everything else is impersonal
+  résumé voice: no "I", "my", "we" or "our".
+- **Summary** (frontmatter): one sentence, about 15 to 35 words, saying what it is and its
+  headline result, with a number if there is one. Never shown on a card; it is the search-result
+  snippet, clamped to two lines, so it must stand alone and lead with the key point. Quote it
+  if it contains `: `.
+- **Body:** an optional one-line context sentence (`Under **Prof. X**, University.`,
+  `Formerly Sahay AI, Inc.`), then a flat bullet list. No `##` headings.
+- **Bullets:** 2 or 3 per entry, one sentence each, roughly 10 to 35 words. Start with a
+  past-tense action verb (*Developed*, *Benchmarked*, *Trained*), or a present participle
+  for ongoing work (*Productionizing*). No bold "Label:" lead-ins.
+- **Bold** marks one or two things per bullet: the key technique or the key number. Not
+  whole phrases.
+- **Numbers** as digits with units: `83% mIoU`, `2.19x`, `USD 4,000`, `14 to 33 AP`.
+- **American spelling** (*modeled*, *labeled*, *optimize*). No em dashes anywhere in
+  `content/`; use a colon, a comma or two sentences.
+- **More detail than fits?** Put it under a `<!-- search-only -->` line (below). The
+  visible part still follows these rules; the hidden part only needs to be accurate,
+  one claim per bullet.
+
+### Search-only detail
+
+A body may contain one line reading exactly `<!-- search-only -->`. Everything above it is
+shown on the card; everything below it is embedded and keyword-indexed but never
+rendered. Use it to keep a card at 3 bullets without losing searchable detail. Write the
+hidden part as one-claim bullets: the indexer embeds each bullet separately, and a
+bullet that bundles several claims averages them all away.
+
+A search hit on hidden text lands on a card that doesn't visibly say it, so keep hidden
+bullets elaborating on what the card shows, not introducing unrelated work. The split
+is implemented twice, in `src/lib/content.ts` (`SEARCH_ONLY`) and `ml/build_index.py`
+(`SEARCH_ONLY`). **Both must stay in sync.**
 
 **All content access goes through `src/lib/content.ts`.** It is the single seam where
 "where content comes from" is decided. Components must not import Markdown directly.
@@ -90,8 +131,8 @@ npm run build:index
 …and commit `src/data/search-index.json`. Forgetting means the live site shows text that
 search cannot find — a silent failure with no error anywhere.
 
-`summary` does double duty: card text **and** the first thing embedded. Search quality is
-summary quality.
+`summary` is **not shown on cards** (it restated the bullets). It is the search-result snippet
+and the first thing embedded, so search quality is summary quality.
 
 ---
 
@@ -131,7 +172,6 @@ Actions log is a worse place to read the same error.
 
 ## Known incomplete
 
-- No design pass: everything is functional Tailwind defaults.
 - Open points from the site review (project order, links/video, role labels, visuals
   branch): see [`docs/04-roadmap.md`](docs/04-roadmap.md#what-is-actually-left).
 
