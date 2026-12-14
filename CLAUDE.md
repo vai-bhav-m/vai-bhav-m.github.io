@@ -76,6 +76,31 @@ parsed in the visitor's browser, so a bad file used to pass the build and ship a
 page**. `scripts/check-content.mjs` now runs the same loaders inside `npm run build` (and
 `npm run check`), failing with the file's name. Do not remove it from the build script.
 
+### Writing style
+
+Every entry must read like it was written by the same person in one sitting. These rules
+describe the content as it stands (Dec 2026); match them when adding or editing anything.
+
+- **Voice.** About is first person and conversational. Everything else is impersonal
+  résumé voice: no "I", "my", "we" or "our".
+- **Summary** (frontmatter): one sentence, about 15 to 35 words, saying what it is and its
+  headline result, with a number if there is one. Never shown on a card; it is the search-result
+  snippet, clamped to two lines, so it must stand alone and lead with the key point. Quote it
+  if it contains `: `.
+- **Body:** an optional one-line context sentence (`Under **Prof. X**, University.`,
+  `Formerly Sahay AI, Inc.`), then a flat bullet list. No `##` headings.
+- **Bullets:** 2 or 3 per entry, one sentence each, roughly 10 to 35 words. Start with a
+  past-tense action verb (*Developed*, *Benchmarked*, *Trained*), or a present participle
+  for ongoing work (*Productionizing*). No bold "Label:" lead-ins.
+- **Bold** marks one or two things per bullet: the key technique or the key number. Not
+  whole phrases.
+- **Numbers** as digits with units: `83% mIoU`, `2.19x`, `USD 4,000`, `14 to 33 AP`.
+- **American spelling** (*modeled*, *labeled*, *optimize*). No em dashes anywhere in
+  `content/`; use a colon, a comma or two sentences.
+- **More detail than fits?** Put it under a `<!-- search-only -->` line (below). The
+  visible part still follows these rules; the hidden part only needs to be accurate,
+  one claim per bullet.
+
 ### Search-only detail
 
 A body may contain one line reading exactly `<!-- search-only -->`. Everything above it is
