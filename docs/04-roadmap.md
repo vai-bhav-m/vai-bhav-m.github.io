@@ -27,7 +27,8 @@ at a time.
 - **Resume PDF is withheld.** It carries a phone number and `public/` is world-readable
   and search-indexed, so it is gitignored at the repo root. The Download button hides
   itself while `resume:` is commented out in `about.md`.
-- **Phase 3 leftovers:** typography/design pass, and the accessibility items listed at
+- **Phase 3 leftovers:** the design pass is done ("perception overlay", Dec 2026; see
+  [03](03-features-and-ui.md#design-perception-overlay)) except the OG image and favicon. The accessibility items listed at
   the end of [03-features-and-ui.md](03-features-and-ui.md).
 - **Open points from the Nov 2026 site review** (third-person read as a hiring manager):
   - **Project order, partly addressed.** Synthesizer (bin-picking synthetic data,

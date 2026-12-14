@@ -3,11 +3,17 @@ import { getDomains, getProjects } from '../lib/content'
 import { useRevealOnNavigate } from '../lib/useRevealOnNavigate'
 import ProjectCard from './ProjectCard'
 import ProjectFilter from './ProjectFilter'
+import SectionHeading from './SectionHeading'
 import ShowMore from './ShowMore'
 
 export default function Projects() {
   const projects = useMemo(() => getProjects(), [])
   const domains = useMemo(() => getDomains(), [])
+  // Case numbers follow the full ordered list, so they survive filtering.
+  const caseNo = useMemo(
+    () => new Map(projects.map((p, i) => [p.slug, i + 1])),
+    [projects],
+  )
 
   const [active, setActive] = useState<string | null>(null)
   const [showArchived, setShowArchived] = useState(false)
@@ -35,9 +41,7 @@ export default function Projects() {
       id="projects"
       className="border-t border-neutral-200 py-20 dark:border-neutral-800"
     >
-      <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-        Projects
-      </h2>
+      <SectionHeading index="02">Projects</SectionHeading>
 
       <ProjectFilter
         domains={domains}
@@ -54,9 +58,9 @@ export default function Projects() {
 
       {/* One column on phones, two from md up. Cards stretch to match their row
           so the grid doesn't look ragged. */}
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <ProjectCard key={project.slug} project={project} caseNo={caseNo.get(project.slug) ?? 0} />
         ))}
       </div>
 

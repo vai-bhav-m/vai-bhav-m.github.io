@@ -4,6 +4,7 @@ summary: An open-source simulation pipeline and MCP server that generates labele
 domain: Robotics
 tags: [sim2real, synthetic-data, domain-randomization, mujoco, blender, mcp, ai-agents, pose-estimation]
 period: Dec 2026
+stamp: "Solved · +14 to 33 AP"
 order: 0
 featured: true
 links:

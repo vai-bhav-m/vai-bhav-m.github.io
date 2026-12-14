@@ -22,19 +22,19 @@ export default function Nav({ onSearchClick }: { onSearchClick: () => void }) {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-neutral-200/70 bg-white/80
+      className="sticky top-0 z-40 border-b border-neutral-200/70 bg-neutral-50/85
                  backdrop-blur-md dark:border-neutral-800/70 dark:bg-neutral-950/80"
     >
       <nav className="mx-auto flex h-16 max-w-5xl items-center gap-2 px-5">
         <a
           href="#about"
           aria-label="Back to top"
-          className="grid size-9 shrink-0 place-items-center rounded-lg text-neutral-700
-                     transition hover:bg-neutral-100 focus-visible:outline-2
+          className="mr-2 shrink-0 rounded-md px-1 font-mono text-sm text-neutral-900
+                     transition hover:text-sky-700 focus-visible:outline-2
                      focus-visible:outline-offset-2 focus-visible:outline-sky-500
-                     dark:text-neutral-300 dark:hover:bg-neutral-800"
+                     dark:text-neutral-100 dark:hover:text-sky-400"
         >
-          <RobotIcon />
+          [ vaibhav.m ]
         </a>
 
         {/* Section links — hidden on narrow screens, where the hamburger takes over */}
@@ -111,33 +111,6 @@ export default function Nav({ onSearchClick }: { onSearchClick: () => void }) {
   )
 }
 
-function RobotIcon() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      {/* antenna */}
-      <path d="M12 2v3" />
-      <circle cx="12" cy="1.6" r="1" fill="currentColor" stroke="none" />
-      {/* head */}
-      <rect x="4" y="5" width="16" height="13" rx="3.5" />
-      {/* eyes */}
-      <circle cx="9" cy="11" r="1.35" fill="currentColor" stroke="none" />
-      <circle cx="15" cy="11" r="1.35" fill="currentColor" stroke="none" />
-      {/* ears */}
-      <path d="M2 10.5v3M22 10.5v3" />
-    </svg>
-  )
-}
-
 /**
  * Looks like an input, behaves like a button — it opens the overlay rather than
  * accepting typing. A live input in the nav has nowhere good to put results,
@@ -150,7 +123,7 @@ function SearchTrigger({ onClick }: { onClick: () => void }) {
       <button
         type="button"
         onClick={onClick}
-        className="hidden h-9 w-48 items-center gap-2 rounded-lg border border-neutral-200
+        className="hidden h-9 w-64 items-center gap-2 rounded-lg border border-neutral-200
                    px-3 text-left text-sm text-neutral-600 transition
                    hover:border-neutral-400 focus-visible:outline-2
                    focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:flex
@@ -158,9 +131,9 @@ function SearchTrigger({ onClick }: { onClick: () => void }) {
                    dark:hover:border-neutral-600"
       >
         <SearchIcon />
-        <span>Search…</span>
+        <span className="font-mono whitespace-nowrap">query the site…</span>
         <kbd
-          className="ml-auto rounded border border-neutral-200 px-1.5 py-0.5 font-sans
+          className="ml-auto rounded border border-neutral-200 px-1.5 py-0.5 font-sans whitespace-nowrap
                      text-[10px] text-neutral-600 dark:border-neutral-700
                      dark:text-neutral-400"
         >

@@ -9,6 +9,7 @@ export default function ProjectFilter({
   total: number
   onChange: (domain: string | null) => void
 }) {
+
   return (
     <div
       className="mt-6 flex flex-wrap gap-2"
@@ -16,7 +17,7 @@ export default function ProjectFilter({
       aria-label="Filter projects by area"
     >
       <Chip
-        label="All"
+        label="all"
         count={total}
         selected={active === null}
         onClick={() => onChange(null)}
@@ -50,11 +51,11 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`rounded-full border px-3.5 py-1.5 text-sm transition
+      className={`min-h-11 rounded-full border px-4 font-mono text-sm lowercase transition
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-sky-500 ${
                     selected
-                      ? 'border-neutral-900 bg-neutral-900 font-medium text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900'
+                      ? 'border-sky-700 bg-sky-700/10 font-medium text-neutral-900 dark:border-sky-300 dark:bg-sky-300/10 dark:text-neutral-100'
                       : 'border-neutral-200 text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-600'
                   }`}
     >

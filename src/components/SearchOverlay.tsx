@@ -156,7 +156,7 @@ export default function SearchOverlay({
 
       <div
         className="relative w-full max-w-xl overflow-hidden rounded-xl border
-                   border-neutral-200 bg-white shadow-2xl dark:border-neutral-800
+                   border-neutral-200 bg-neutral-50 shadow-2xl dark:border-neutral-800
                    dark:bg-neutral-900"
       >
         <div className="flex items-center gap-3 border-b border-neutral-200 px-4 dark:border-neutral-800">

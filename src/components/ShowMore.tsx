@@ -18,7 +18,7 @@ export default function ShowMore({
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600
+        className="inline-flex min-h-11 items-center gap-1.5 font-mono text-sm text-neutral-600
                    transition hover:text-neutral-900 focus-visible:outline-2
                    focus-visible:outline-offset-2 focus-visible:outline-sky-500
                    dark:text-neutral-400 dark:hover:text-neutral-100"

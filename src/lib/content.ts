@@ -17,9 +17,18 @@ import { load as parseYaml } from 'js-yaml'
 
 export type Social = { label: string; url: string }
 
+export type Highlight = { label: string; text: string }
+
 export type About = {
   name: string
   tagline: string
+  /** Short mono line above the name: the areas, e.g. "Perception · Sim2real". */
+  kicker?: string
+  /**
+   * Labelled one-line facts shown under the tagline, before the bio:
+   * NOW / TRAINED AS / SEEKING. `text` is inline Markdown (bold is fine).
+   */
+  highlights: Highlight[]
   location?: string
   email: string
   /** Omitted until a publishable resume exists — the button hides when unset. */
@@ -42,6 +51,12 @@ export type Project = {
   /** Reports, slides, code, demos: anything with more detail. Shown as buttons. */
   links: ProjectLink[]
   period?: string
+  /**
+   * Optional badge on the card: a short verdict such as
+   * "Solved · +14 to 33 AP" or "2nd of 120+". Display only, not searched. It
+   * never wraps, so keep it under ~24 characters to fit a phone-width card.
+   */
+  stamp?: string
   featured: boolean
   /** Kept out of the default view, but still indexed and searchable. */
   archived: boolean
@@ -193,6 +208,23 @@ function linksOf(data: Record<string, unknown>, path: string): ProjectLink[] {
   })
 }
 
+/**
+ * `highlights:` is optional, but a malformed entry throws, naming the file, so a
+ * typo fails the build instead of silently dropping a line from the hero.
+ */
+function highlightsOf(data: Record<string, unknown>, path: string): Highlight[] {
+  const v = data.highlights
+  if (v === undefined) return []
+  if (!Array.isArray(v)) throw new Error(`${path}: "highlights" must be a list of { label, text }.`)
+  return v.map((item, i) => {
+    const { label, text } = (item ?? {}) as Record<string, unknown>
+    if (typeof label !== 'string' || typeof text !== 'string' || !label.trim() || !text.trim()) {
+      throw new Error(`${path}: highlights[${i}] needs a non-empty "label" and "text".`)
+    }
+    return { label: label.trim(), text: text.trim() }
+  })
+}
+
 function strList(data: Record<string, unknown>, key: string): string[] {
   const v = data[key]
   if (!Array.isArray(v)) return []
@@ -223,6 +255,8 @@ export function getAbout(): About {
   return {
     name: str(data, 'name', path),
     tagline: str(data, 'tagline', path),
+    kicker: optStr(data, 'kicker'),
+    highlights: highlightsOf(data, path),
     location: optStr(data, 'location'),
     email: str(data, 'email', path),
     resume: optStr(data, 'resume'),
@@ -251,6 +285,7 @@ export function getProjects(): Project[] {
         tags: strList(data, 'tags'),
         links: linksOf(data, path),
         period: optStr(data, 'period'),
+        stamp: optStr(data, 'stamp'),
         featured: data.featured === true,
         archived: data.archived === true,
         order: typeof data.order === 'number' ? data.order : Number.MAX_SAFE_INTEGER,

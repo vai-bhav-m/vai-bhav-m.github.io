@@ -4,6 +4,7 @@ summary: "3rd place among 150+ participants: atmospheric haze modeling plus a YO
 domain: Computer Vision
 tags: [computer-vision, yolo, hackathon]
 period: Apr 2024
+stamp: 3rd of 150+
 order: 7
 links:
   - label: Slides

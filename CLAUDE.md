@@ -57,6 +57,7 @@ Do not "fix" these without reading the linked rationale.
 | **`ml/build_index.py` never runs in CI** | Installing PyTorch on every deploy would add minutes and be the most fragile step. The index is committed instead. |
 | **`public/robots.txt` allows every AI crawler** | Job-seeking site; being found is the point. Do not harden it. |
 | **Filtering uses `domain`, not `tags`** | 26 tags across 9 projects, 20 used once. A chip matching one item is a label, not a filter. |
+| **`neutral` is retuned** in `src/styles.css` | The "perception overlay" palette. Every `neutral-*` class is a cool slate, not Tailwind grey; `sky` and `amber` are defaults. Recolour by editing the scale, not the components. See [docs/03](docs/03-features-and-ui.md#design-perception-overlay). |
 | **Tags are never displayed** | Search-only metadata. As chips they looked clickable next to the domain filter but did nothing, and repeated the bold terms in the bullets. See [docs/03](docs/03-features-and-ui.md#tags-are-not-shown). |
 | **Resume PDF is gitignored** | Carries a phone number; `public/` is world-readable and indexed. |
 | **Text below `<!-- search-only -->` is indexed but never shown** | Lets a card stay short without its detail dropping out of search. Split in `content.ts` *and* `build_index.py`; **both must stay in sync.** See [Search-only detail](#search-only-detail). |
@@ -171,7 +172,8 @@ Actions log is a worse place to read the same error.
 
 ## Known incomplete
 
-- No design pass: everything is functional Tailwind defaults.
+- The Dec 2026 "perception overlay" design pass did not cover `public/og.png` or `public/favicon.svg`;
+  both still show the old look. See [docs/03](docs/03-features-and-ui.md#design-perception-overlay).
 - Open points from the site review (project order, links/video, role labels, visuals
   branch): see [`docs/04-roadmap.md`](docs/04-roadmap.md#what-is-actually-left).
 

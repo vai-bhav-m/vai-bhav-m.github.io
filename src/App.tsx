@@ -38,12 +38,12 @@ export default function App() {
   }, [openSearch])
 
   return (
-    <div className="min-h-dvh bg-white text-neutral-800 dark:bg-neutral-950 dark:text-neutral-300">
+    <div className="min-h-dvh bg-neutral-50 text-neutral-800 dark:bg-neutral-950 dark:text-neutral-300">
       {/* Keyboard users would otherwise tab through the whole nav on every load. */}
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3
-                   focus:rounded-lg focus:bg-white focus:px-4 focus:py-2
+                   focus:rounded-lg focus:bg-neutral-50 focus:px-4 focus:py-2
                    focus:outline-2 focus:outline-sky-500 dark:focus:bg-neutral-900"
       >
         Skip to content
@@ -60,10 +60,11 @@ export default function App() {
       </main>
 
       <footer
-        className="mx-auto max-w-5xl border-t border-neutral-200 px-5 py-8 text-sm
-                   text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
+        className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 border-t border-neutral-200
+                   px-5 py-8 font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
       >
-        © {new Date().getFullYear()} {about.name}
+        <span>© {new Date().getFullYear()} {about.name}</span>
+        <span>status: open to perception and autonomy roles</span>
       </footer>
 
       <SearchOverlay open={searchOpen} onClose={closeSearch} />
