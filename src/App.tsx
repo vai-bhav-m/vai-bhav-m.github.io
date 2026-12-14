@@ -44,7 +44,7 @@ export default function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3
                    focus:rounded-lg focus:bg-neutral-50 focus:px-4 focus:py-2
-                   focus:outline-2 focus:outline-sky-500 dark:focus:bg-neutral-900"
+                   focus:outline-2 focus:outline-sky-600 dark:focus:bg-neutral-900"
       >
         Skip to content
       </a>

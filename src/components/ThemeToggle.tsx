@@ -41,7 +41,7 @@ export default function ThemeToggle() {
       aria-label={LABEL[theme]}
       className="grid size-9 place-items-center rounded-lg border border-neutral-200
                  text-neutral-600 transition hover:bg-neutral-100 focus-visible:outline-2
-                 focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                 focus-visible:outline-offset-2 focus-visible:outline-sky-600
                  dark:border-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-800"
     >
       {theme === 'system' ? (

@@ -179,7 +179,7 @@ export default function SearchOverlay({
               results[selected] ? `search-result-${selected}` : undefined
             }
             className="h-14 flex-1 bg-transparent text-base outline-none focus-visible:outline-2
-                       focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                       focus-visible:outline-offset-2 focus-visible:outline-sky-600
                        placeholder:text-neutral-600 dark:placeholder:text-neutral-400
                        dark:text-neutral-100"
           />
@@ -272,7 +272,7 @@ function SearchIcon() {
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
-      className="shrink-0 text-neutral-400"
+      className="shrink-0 text-neutral-500 dark:text-neutral-400"
       aria-hidden
     >
       <circle cx="11" cy="11" r="7" />

@@ -59,7 +59,7 @@ export default function ProjectCard({ project }: { project: Project; caseNo: num
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-neutral-200
                              px-3 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100
-                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                             focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600
                              dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800"
                 >
                   <Icon className="size-3.5 shrink-0" />

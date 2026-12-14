@@ -32,7 +32,7 @@ const COLUMN_HEADING = 'font-semibold text-neutral-900 dark:text-neutral-100'
 /** Same outlined button as the About section's links, with room for an icon. */
 const BUTTON = `inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4
   py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600
   dark:border-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-800`
 
 export default function Contact() {
@@ -119,7 +119,7 @@ export default function Contact() {
                   required
                   className="mt-1.5 w-full rounded-lg border border-neutral-200 bg-transparent
                              px-3 py-2 text-sm outline-none focus-visible:outline-2
-                             focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                             focus-visible:outline-offset-2 focus-visible:outline-sky-600
                              dark:border-neutral-800"
                 />
               </label>
@@ -212,7 +212,7 @@ function Field({
         required={required}
         className="mt-1.5 w-full rounded-lg border border-neutral-200 bg-transparent px-3
                    py-2 text-sm outline-none focus-visible:outline-2
-                   focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                   focus-visible:outline-offset-2 focus-visible:outline-sky-600
                    dark:border-neutral-800"
       />
     </label>

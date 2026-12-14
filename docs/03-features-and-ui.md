@@ -364,6 +364,21 @@ An audit was run against the built components with computed contrast ratios. Fix
 - Mobile menu moved inside the `<nav>` landmark, `aria-controls` on disclosure
   toggles, and a skip-to-content link.
 
+**Re-audited after the Dec 2026 redesign**, with ratios computed from the actual
+palette (the slate `neutral` hex values, and Tailwind's OKLCH `sky`/`amber` converted to
+sRGB) against `neutral-50` and `neutral-950`. Three fixes:
+
+- **Focus outlines** `sky-500` → `sky-600`: 2.55 → 3.78:1 in light mode (3:1 needed for
+  non-text contrast); 4.84:1 in dark.
+- **Search-field icon** `neutral-400` → `neutral-500` in light mode: 2.40 → 4.59:1.
+- **Selected filter chip's count** was the label colour at 60% opacity, 4.42:1 on the
+  tinted chip; now `neutral-700` / `neutral-300`.
+
+The tightest remaining pair is light-mode `neutral-500` text (dates, notes, footer) at
+**4.59:1** on `neutral-50`. It passes only on the page background: do not put it on
+`neutral-100` (4.28:1) or darken the page. Amber `700` (section indexes) is 4.73:1 in
+light mode; white on the `sky-700` button is 5.86:1.
+
 ### Still worth checking by hand
 
 - Every interactive element reachable by Tab, with a visible focus ring.

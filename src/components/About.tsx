@@ -6,12 +6,12 @@ import Prose from './Prose'
 
 const OUTLINE = `inline-flex min-h-11 items-center gap-2 rounded-md border border-neutral-300 px-4
   text-sm font-medium text-neutral-800 transition hover:bg-neutral-100
-  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500
+  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600
   dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-800`
 
 const FILLED = `inline-flex min-h-11 items-center gap-2 rounded-md bg-sky-700 px-4 text-sm
   font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-2
-  focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-sky-300
+  focus-visible:outline-offset-2 focus-visible:outline-sky-600 dark:bg-sky-300
   dark:text-neutral-950 dark:hover:bg-sky-200`
 
 /** One L-shaped corner of a detection box. */

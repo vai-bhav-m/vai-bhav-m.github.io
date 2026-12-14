@@ -31,7 +31,7 @@ export default function Nav({ onSearchClick }: { onSearchClick: () => void }) {
           aria-label="Back to top"
           className="mr-2 shrink-0 rounded-md px-1 font-mono text-sm text-neutral-900
                      transition hover:text-sky-700 focus-visible:outline-2
-                     focus-visible:outline-offset-2 focus-visible:outline-sky-500
+                     focus-visible:outline-offset-2 focus-visible:outline-sky-600
                      dark:text-neutral-100 dark:hover:text-sky-400"
         >
           [ vaibhav.m ]
@@ -126,7 +126,7 @@ function SearchTrigger({ onClick }: { onClick: () => void }) {
         className="hidden h-9 w-64 items-center gap-2 rounded-lg border border-neutral-200
                    px-3 text-left text-sm text-neutral-600 transition
                    hover:border-neutral-400 focus-visible:outline-2
-                   focus-visible:outline-offset-2 focus-visible:outline-sky-500 sm:flex
+                   focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:flex
                    dark:border-neutral-800 dark:text-neutral-400
                    dark:hover:border-neutral-600"
       >

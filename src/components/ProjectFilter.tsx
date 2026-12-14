@@ -62,14 +62,14 @@ function Chip({
       aria-pressed={selected}
       className={`min-h-11 rounded-full border px-4 font-mono text-sm lowercase transition
                   focus-visible:outline-2 focus-visible:outline-offset-2
-                  focus-visible:outline-sky-500 ${
+                  focus-visible:outline-sky-600 ${
                     selected
                       ? 'border-sky-700 bg-sky-700/10 font-medium text-neutral-900 dark:border-sky-300 dark:bg-sky-300/10 dark:text-neutral-100'
                       : 'border-neutral-200 text-neutral-600 hover:border-neutral-400 dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-neutral-600'
                   }`}
     >
       {label}
-      <span className={selected ? 'ml-1.5 opacity-60' : 'ml-1.5 text-neutral-600 dark:text-neutral-400'}>
+      <span className={selected ? 'ml-1.5 text-neutral-700 dark:text-neutral-300' : 'ml-1.5 text-neutral-600 dark:text-neutral-400'}>
         {count}
       </span>
     </button>
