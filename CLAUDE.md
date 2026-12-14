@@ -172,8 +172,6 @@ Actions log is a worse place to read the same error.
 
 ## Known incomplete
 
-- The Dec 2026 "perception overlay" design pass did not cover `public/og.png` or `public/favicon.svg`;
-  both still show the old look. See [docs/03](docs/03-features-and-ui.md#design-perception-overlay).
 - Open points from the site review (project order, links/video, role labels, visuals
   branch): see [`docs/04-roadmap.md`](docs/04-roadmap.md#what-is-actually-left).
 
