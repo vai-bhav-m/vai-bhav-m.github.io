@@ -153,6 +153,7 @@ arbitrary until you know what they are avoiding.
 | **Filter on `domain`, not `tags`** | 26 tags across 9 projects, 20 used exactly once. A chip matching one item is a label, not a filter. | 26 chips → 4 |
 | **`archived: true` for older work** | Keeps the default page short without hiding anything from search. Deep links expand the section first, then scroll. | `useRevealOnNavigate.ts` |
 | **`robots.txt` allows every AI crawler** | This is a job-seeking site; being found is the point. LinkedIn blocks crawlers to protect a data moat — opposite incentives. | see `public/robots.txt` |
+| **Prerender to static HTML, plus `/llms.txt`** | Inviting crawlers is pointless if they receive an empty `<div id="root">`; most never run JavaScript. One `renderToString` pass after `vite build`, no framework. | `dist/index.html` 3 kB → 63 kB, every role and project in it; see `scripts/prerender.mjs` |
 
 ---
 

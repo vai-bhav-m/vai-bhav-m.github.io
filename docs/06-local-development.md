@@ -57,6 +57,8 @@ without deploying, and it catches things `dev` hides:
 - Broken asset paths (`/image.png` that only worked because the dev server was lenient)
 - Code that fails only when minified
 - Anything relying on a dev-only environment variable
+- Hydration errors: only the built page is prerendered, so only `preview` hydrates.
+  Open the browser console and check it is clean
 - The real bundle size, and whether your first paint is actually fast
 - Dynamic imports splitting into chunks the way you expected
 
@@ -135,7 +137,7 @@ In `package.json`:
 {
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && node scripts/check-content.mjs && vite build",
+    "build": "tsc --noEmit && node scripts/check-content.mjs && vite build && node scripts/prerender.mjs && node scripts/build-llms.mjs",
     "preview": "vite preview",
     "build:index": "python ml/build_index.py",   // Phase 4
     "check": "tsc --noEmit && node scripts/check-content.mjs"  // types + content

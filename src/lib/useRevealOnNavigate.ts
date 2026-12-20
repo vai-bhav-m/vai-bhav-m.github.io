@@ -3,12 +3,12 @@ import { useEffect, useRef } from 'react'
 /**
  * Expands a collapsed region when something navigates to an item inside it.
  *
- * Archived items are kept out of the DOM entirely, which is what makes the
- * default page short. The catch: an anchor that isn't rendered can't be scrolled
+ * Archived items are in the DOM but carry the `hidden` attribute, which is what
+ * makes the default page short. The catch: a hidden element can't be scrolled
  * to, so a search result or a shared link pointing at an archived item would
  * silently do nothing. This watches the hash and reveals first, then scrolls.
  *
- * @param hiddenIds ids that are currently not rendered. Must be a stable
+ * @param hiddenIds ids that are currently hidden. Must be a stable
  *                  reference — build it with useMemo.
  * @param reveal    called when the hash targets one of them.
  */
@@ -27,7 +27,7 @@ export function useRevealOnNavigate(hiddenIds: readonly string[], reveal: () => 
 
       revealRef.current()
 
-      // The element doesn't exist until the reveal has rendered, so wait a frame.
+      // The element has no box until the reveal has rendered, so wait a frame.
       requestAnimationFrame(() => {
         document.getElementById(id)?.scrollIntoView({ block: 'start' })
       })

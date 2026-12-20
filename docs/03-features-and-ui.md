@@ -231,8 +231,9 @@ selection means everything. Each chip carries `aria-pressed`.
 Any content file can set `archived: true`. It drops out of the default view behind a
 "Show N earlier…" toggle but stays fully searchable.
 
-The subtle part: archived items are **not rendered at all**, so an anchor pointing at
-one does not exist in the DOM and a search result would scroll nowhere, silently.
+The subtle part: archived items are in the DOM but carry the **`hidden` attribute**
+(so the prerendered HTML holds every role and project for readers without JavaScript).
+A hidden element cannot be scrolled to, so a search result would scroll nowhere, silently.
 `useRevealOnNavigate` watches the hash, expands the section first, then scrolls on the
 next frame.
 

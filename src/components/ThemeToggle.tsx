@@ -15,9 +15,18 @@ const LABEL: Record<Theme, string> = {
 }
 
 export default function ThemeToggle() {
-  // Initial state is READ from what index.html already decided, not decided here.
+  // The state is READ from what index.html already decided, not decided here.
   // Deciding it here is what causes the flash.
-  const [theme, setThemeState] = useState<Theme>(getTheme)
+  //
+  // It starts as 'system' and is read after mount, not in the initialiser: the
+  // prerendered HTML has no localStorage to consult, and the first client render
+  // must match it or hydration fails. Only this button's icon waits; the page
+  // colours were set by the inline script in index.html before first paint.
+  const [theme, setThemeState] = useState<Theme>('system')
+
+  useEffect(() => {
+    setThemeState(getTheme())
+  }, [])
 
   useEffect(() => {
     // While on 'system', follow the OS if the visitor changes it mid-visit.
