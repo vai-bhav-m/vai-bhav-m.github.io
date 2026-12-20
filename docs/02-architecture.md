@@ -80,9 +80,12 @@ Expensive, rare, and private goes left. Cheap, frequent, and public goes right.
 │   ├── sitemap.xml
 │   └── favicon.svg
 ├── scripts/
-│   └── check-content.mjs        # runs the content loaders at build time; bad file = failed build
+│   ├── check-content.mjs        # runs the content loaders at build time; bad file = failed build
+│   ├── prerender.mjs            # after vite build: renders the app into dist/index.html
+│   └── build-llms.mjs           # after vite build: dist/llms.txt, and checks the JSON-LD
 ├── src/
-│   ├── main.tsx                 # entry point
+│   ├── main.tsx                 # browser entry; hydrates the prerendered HTML
+│   ├── entry-server.tsx         # Node entry for prerender.mjs; never shipped
 │   ├── App.tsx                  # page composition
 │   ├── components/
 │   │   ├── Nav.tsx              # sticky nav, scroll-spy, search box, theme toggle
@@ -133,6 +136,30 @@ for that change to happen.
 that knows how text becomes vectors. Its output contract — the shape of
 `search-index.json` — is what `src/lib/search.ts` depends on, *not* the model or the
 library. Swap the model, keep the contract, and the frontend doesn't change.
+
+### Prerendering
+
+The picture above says "React app renders content" in the browser. That is still true,
+but it is no longer the only place. `npm run build` finishes with
+`scripts/prerender.mjs`, which bundles `src/entry-server.tsx` for Node, calls
+`renderToString`, and writes the result into `<div id="root">` in `dist/index.html`.
+The browser then *hydrates* that markup (`hydrateRoot` in `src/main.tsx`) rather than
+building the page from nothing.
+
+Why: `robots.txt` invites AI assistants and crawlers, and most of them never run
+JavaScript. They used to receive a title and an empty div. Now the full text is in
+the HTML, archived roles and projects included (rendered with the `hidden` attribute).
+`scripts/build-llms.mjs` also writes `/llms.txt`, the same content as plain Markdown,
+from the same loaders in `content.ts`.
+
+It is a second Vite build, not a dev-mode module load, because an imported image
+must resolve to the same hashed `/assets/` URL the client bundle uses. The script
+checks that every asset the markup references exists in `dist/`.
+
+This is still the left column of the table above: it runs once at build time, and
+GitHub Pages still only hands over files. The cost is one rule for components, spelled
+out in `CLAUDE.md`: nothing may touch `window` or `document` during render, and the
+first client render must match the server's.
 
 ## The searchable-item contract
 

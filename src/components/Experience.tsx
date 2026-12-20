@@ -50,12 +50,17 @@ export default function Experience() {
       {/* Capped below the page width: the grid of project cards wants 5xl, but
           running prose past ~75 characters a line gets tiring to read. */}
       <ol className="mt-10 ml-1.5 max-w-3xl border-l border-dashed border-neutral-300 dark:border-neutral-700">
-        {visible.map((entry, i) => (
+        {/* Every role is always in the DOM; archived ones carry `hidden` until the
+            toggle is used, so the prerendered HTML holds the full history for
+            readers that never run JavaScript. */}
+        {entries.map((entry, i) => (
           <Entry
             key={entry.slug}
             entry={entry}
             episode={episode.get(entry.slug) ?? 0}
             latest={i === 0 && entry.end === 'Present'}
+            hidden={!visible.includes(entry)}
+            last={entry === visible[visible.length - 1]}
           />
         ))}
       </ol>
@@ -75,13 +80,18 @@ export default function Experience() {
 function Entry({
   entry,
   latest,
+  hidden,
+  last,
 }: {
   entry: ExperienceEntry
   episode: number
   latest: boolean
+  hidden: boolean
+  /** Last one on show. Not CSS `last:`, which would pick a hidden archived role. */
+  last: boolean
 }) {
   return (
-    <li id={entry.slug} className="relative pb-10 pl-8 last:pb-2">
+    <li id={entry.slug} hidden={hidden} className={`relative pl-8 ${last ? 'pb-2' : 'pb-10'}`}>
       {/* Waypoint on the trajectory: filled and glowing for the current role. */}
       <span
         aria-hidden

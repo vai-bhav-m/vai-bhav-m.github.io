@@ -1,6 +1,10 @@
 /**
  * Theme state. Deliberately framework-free — no React in here.
  *
+ * Every function here touches window, document or localStorage, so none of them
+ * may be called during render: the page is prerendered in Node at build time
+ * (scripts/prerender.mjs). Call them from effects and event handlers only.
+ *
  * Three states, not two. A boolean toggle strands anyone who clicks it once:
  * they can never get back to "follow my OS". Storing 'system' as the absence of
  * a stored value keeps that free.

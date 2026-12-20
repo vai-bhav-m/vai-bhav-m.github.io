@@ -6,8 +6,11 @@ import Prose from './Prose'
  * A project card framed like a detection: two opposite corner brackets instead of
  * a full rounded border. Featured projects (`featured: true`) get sky brackets,
  * the rest amber.
+ *
+ * `hidden` keeps the card in the DOM but out of sight (archived, or filtered
+ * out), so the prerendered HTML carries every project. See Projects.tsx.
  */
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, hidden }: { project: Project; hidden?: boolean }) {
   const bracket = project.featured
     ? 'border-sky-700 dark:border-sky-300'
     : 'border-amber-700 dark:border-amber-400'
@@ -15,6 +18,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       id={project.slug}
+      hidden={hidden}
       className="relative border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900"
     >
       <span aria-hidden className={`absolute -top-px -left-px size-5 border-t-2 border-l-2 ${bracket}`} />

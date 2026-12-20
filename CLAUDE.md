@@ -13,7 +13,7 @@ were rewritten after implementation.
 
 ```powershell
 npm run dev -- --host   # dev server + a LAN URL for phone testing
-npm run build           # tsc --noEmit && vite build
+npm run build           # types, content check, vite build, prerender, llms.txt
 npm run preview         # serves dist/ — what Pages will actually serve
 npm run check           # types + content check, fast
 
@@ -62,6 +62,47 @@ Do not "fix" these without reading the linked rationale.
 | **Resume PDF is gitignored** | Carries a phone number; `public/` is world-readable and indexed. |
 | **Text below `<!-- search-only -->` is indexed but never shown** | Lets a card stay short without its detail dropping out of search. Split in `content.ts` *and* `build_index.py`; **both must stay in sync.** See [Search-only detail](#search-only-detail). |
 | **`search()` is async and guards stale responses** | Seam for the embedding layer, which genuinely is async. |
+| **Archived items are rendered with `hidden`**, not left out of the DOM | So the prerendered HTML carries every role and project. `Projects.tsx` and `Experience.tsx` always map the full list; do not go back to rendering only the visible ones. |
+| **`ThemeToggle` starts as `'system'` and reads the stored theme in an effect** | Reading `localStorage` in the initialiser renders differently from the prerendered HTML and fails hydration. The page colours are unaffected: the inline script in `index.html` sets those. |
+| **`<link rel="alternate">` to `llms.txt` is an absolute URL** | The file exists only after a build, and Vite tries to bundle a root-relative `href`. |
+
+---
+
+## Prerendering (the page works without JavaScript)
+
+`npm run build` ends with two scripts that run after `vite build`:
+
+- **`scripts/prerender.mjs`** bundles `src/entry-server.tsx` for Node, renders the app
+  with `renderToString`, and writes the HTML into `<div id="root">` in `dist/index.html`.
+  `src/main.tsx` then hydrates it (`hydrateRoot`); in `npm run dev` the root is empty and
+  it falls back to `createRoot`. Readers that never run JavaScript (AI assistants, most
+  crawlers) used to get a title and an empty div.
+- **`scripts/build-llms.mjs`** writes `dist/llms.txt`, the same content as plain
+  Markdown, through the loaders in `src/lib/content.ts`. Visible `body` only: nothing
+  below a search-only marker, and no resume link. It also fails the build if the JSON-LD
+  `Person` block in `index.html` disagrees with `content/` (name, email, socials,
+  current role, schools). `knowsAbout` and the meta description are not checked; update
+  them by hand when `about.md` changes.
+
+Both fail the build with a named reason rather than shipping a blank or stale page. Do
+not remove them from the build script.
+
+### The SSR-safety rule for components
+
+Every component now also runs once in Node, at build time. So:
+
+- **No `window`, `document`, `localStorage`, `matchMedia` or `navigator` at module top
+  level or during render.** Effects and event handlers only. Everything in
+  `src/lib/theme.ts` counts.
+- **The first client render must produce the same markup as the server.** Anything that
+  depends on the browser (stored theme, scroll position, the URL hash) starts from a
+  fixed default in `useState` and is corrected in `useEffect`.
+- **Keep `@huggingface/transformers` behind the dynamic import** in `embedder.ts`.
+- `src/entry-server.tsx` and `src/main.tsx` must render the same tree.
+
+A violation shows up as a failed `npm run build` (server threw) or as a hydration error
+in the browser console under `npm run preview`. Check the console there after touching
+anything stateful; `npm run dev` does not hydrate and will not show it.
 
 ---
 
@@ -120,7 +161,7 @@ is implemented twice, in `src/lib/content.ts` (`SEARCH_ONLY`) and `ml/build_inde
 
 Project frontmatter needs `domain` (required — build fails without it, naming the file).
 `archived: true` hides an item behind a "Show N earlier" toggle while keeping it
-searchable.
+searchable. It is still in the page's HTML (with the `hidden` attribute) and in `llms.txt`.
 
 ### After ANY change under `content/`
 

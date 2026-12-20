@@ -26,6 +26,11 @@ export default function Projects() {
       ? projects
       : current
 
+  // Every project is always in the DOM; the ones not in `visible` carry the
+  // `hidden` attribute. That way the prerendered HTML holds archived projects
+  // too, for readers that never run JavaScript.
+  const shown = new Set(visible.map((p) => p.slug))
+
   const hiddenIds = useMemo(
     () => (filtering || showArchived ? [] : archived.map((p) => p.slug)),
     [filtering, showArchived, archived],
@@ -55,8 +60,8 @@ export default function Projects() {
       {/* One column on phones, two from md up. Cards stretch to match their row
           so the grid doesn't look ragged. */}
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} hidden={!shown.has(project.slug)} />
         ))}
       </div>
 

@@ -63,7 +63,10 @@ export default function App() {
         className="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 border-t border-neutral-200
                    px-5 py-8 font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
       >
-        <span>© {new Date().getFullYear()} {about.name}</span>
+        {/* The year is baked into the prerendered HTML at build time. A page built
+            in December and opened in January would otherwise fail hydration over
+            one digit, so the built year stands until the next deploy. */}
+        <span suppressHydrationWarning>© {new Date().getFullYear()} {about.name}</span>
         <span>status: open to perception and autonomy roles</span>
       </footer>
 

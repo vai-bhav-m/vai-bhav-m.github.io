@@ -26,6 +26,12 @@ All content access goes through `src/lib/content.ts`, which is the single seam w
 content comes from" is decided — if this ever needs a real backend, that file changes and nothing
 above it notices.
 
+The page is also readable without JavaScript. After `vite build`, a script renders the React
+app to HTML and writes it into `dist/index.html`, and the browser hydrates that markup instead
+of starting from an empty page. A second script writes the same content to `/llms.txt` as plain
+Markdown. Both exist for the readers `robots.txt` invites, AI assistants and crawlers, most of
+which never run a script.
+
 Everything deploys automatically: push to `main`, GitHub Actions builds, GitHub Pages publishes.
 The embedding step deliberately stays out of CI, because installing PyTorch on every deploy would
 add minutes and be the most fragile part of the pipeline. The index is regenerated locally with
