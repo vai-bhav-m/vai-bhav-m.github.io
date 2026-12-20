@@ -30,6 +30,10 @@ export type About = {
    */
   highlights: Highlight[]
   location?: string
+  /** A few sentences for /llms.txt only: role, focus, current work, what's sought. */
+  summary?: string
+  /** Grouped skills for /llms.txt only, as { label, text } rows like highlights. */
+  skills: Highlight[]
   email: string
   /** Omitted until a publishable resume exists — the button hides when unset. */
   resume?: string
@@ -212,14 +216,14 @@ function linksOf(data: Record<string, unknown>, path: string): ProjectLink[] {
  * `highlights:` is optional, but a malformed entry throws, naming the file, so a
  * typo fails the build instead of silently dropping a line from the hero.
  */
-function highlightsOf(data: Record<string, unknown>, path: string): Highlight[] {
-  const v = data.highlights
+function highlightsOf(data: Record<string, unknown>, path: string, key = 'highlights'): Highlight[] {
+  const v = data[key]
   if (v === undefined) return []
-  if (!Array.isArray(v)) throw new Error(`${path}: "highlights" must be a list of { label, text }.`)
+  if (!Array.isArray(v)) throw new Error(`${path}: "${key}" must be a list of { label, text }.`)
   return v.map((item, i) => {
     const { label, text } = (item ?? {}) as Record<string, unknown>
     if (typeof label !== 'string' || typeof text !== 'string' || !label.trim() || !text.trim()) {
-      throw new Error(`${path}: highlights[${i}] needs a non-empty "label" and "text".`)
+      throw new Error(`${path}: ${key}[${i}] needs a non-empty "label" and "text".`)
     }
     return { label: label.trim(), text: text.trim() }
   })
@@ -258,6 +262,8 @@ export function getAbout(): About {
     kicker: optStr(data, 'kicker'),
     highlights: highlightsOf(data, path),
     location: optStr(data, 'location'),
+    summary: optStr(data, 'summary'),
+    skills: highlightsOf(data, path, 'skills'),
     email: str(data, 'email', path),
     resume: optStr(data, 'resume'),
     socials,
