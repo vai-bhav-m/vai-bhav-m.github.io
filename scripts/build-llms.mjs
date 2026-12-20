@@ -6,7 +6,10 @@
  * for that (a "# Name", a ">" one-line summary, then "##" sections).
  *
  * Built from the same loaders the page uses (src/lib/content.ts), so it cannot
- * drift from what is on screen. Only what a visitor can see goes in: `body`, not
+ * drift from what is on screen. The one exception is `summary` and `skills` in
+ * content/about.md, written for this file alone so a recruiting tool can match
+ * the profile quickly; they must stay backed by the experience and project
+ * files. Otherwise only what a visitor can see goes in: `body`, not
  * `searchText`, so nothing below a search-only marker leaks, and no resume link,
  * because the PDF carries a phone number and is gitignored.
  *
@@ -41,6 +44,7 @@ function document(content, site) {
   const abs = (url) => new URL(url, site).href
 
   const out = [`# ${about.name}`, `> ${about.tagline}`]
+  if (about.summary) out.push(about.summary)
 
   out.push(
     join(
@@ -57,6 +61,10 @@ function document(content, site) {
   )
 
   out.push('## About', about.body)
+
+  if (about.skills.length > 0) {
+    out.push('## Skills', about.skills.map((s) => `- ${s.label}: ${s.text}`).join('\n'))
+  }
 
   out.push('## Experience')
   for (const e of content.getExperience()) {

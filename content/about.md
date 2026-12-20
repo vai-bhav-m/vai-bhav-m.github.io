@@ -12,6 +12,31 @@ highlights:
   - label: Seeking
     text: To lead perception and autonomy initiatives.
 location: Santa Clara, California
+# The next two fields appear only in /llms.txt (the plain-text copy for AI
+# assistants and recruiting tools), not on the page. List only what the
+# experience and project files back up.
+summary: >-
+  Robotics perception engineer focused on 3D perception, 6D pose estimation,
+  LiDAR-camera sensor fusion and vision-language-action (VLA) policies.
+  Currently productionizing random bin picking at ABB Robotics; previously
+  shipped real-time rail-scene segmentation and sensor fusion at Scout Robotics.
+  MS in Robotics from Johns Hopkins (GPA 4.0). Looking to lead perception and
+  autonomy work.
+skills:
+  - label: Perception
+    text: 6D pose estimation (CosyPose), semantic segmentation (DeepLabV3+, UNet), LiDAR-camera sensor fusion, monocular depth, object detection (YOLOv8), image restoration (NAFNet), hand-eye calibration
+  - label: Robot learning and control
+    text: "VLA policies (π0), reinforcement learning (PPO, SAC, TD3, A2C), MPPI, learned dynamics residuals, sim-to-real with synthetic data and domain randomization"
+  - label: Robotics
+    text: "Dual-arm manipulation, motion planning (RRT-connect), state estimation (EKF, particle filter), UR5/UR5e, ABB RWS and EGM"
+  - label: Simulation
+    text: MuJoCo, Blender
+  - label: ML deployment
+    text: PyTorch, TensorRT, Docker, AWS EC2 (GPU), scikit-learn, XGBoost, LightGBM
+  - label: LLMs and agents
+    text: GraphRAG, vector-embedding memory, MCP servers, LLM agents, BERT
+  - label: Languages and data
+    text: Python, C++, MATLAB/Simulink, Julia, PySpark, Kafka, Google Cloud
 # Areas shown on the link-preview image (public/og.png). Run `npm run build:og` after editing.
 focus: [Robotics, Computer Vision, ML Systems, Controls]
 email: vaibhav.mahapatra2001@gmail.com
